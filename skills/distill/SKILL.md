@@ -24,6 +24,7 @@ Explicitly **not** learnings: what the repo already records (code, git history, 
 2. For each: pick the destination — memory file (new or **update existing** — check `MEMORY.md` first), skill edit, or vault entity. One learning, one home; link related memories with `[[name]]`.
 3. Apply memory writes directly. For skill edits and vault writes, state the proposed change in one line each and apply unless the user objects; follow `writing-great-skills` when editing a skill (no sediment — prune while you're in there).
 4. If a new skill was authored this session, confirm its trigger cases exist in `skill-check/trigger-cases/`.
+5. If anything under `~/.claude/{skills,agents,commands,rules}` changed this session, commit it in the `~/.claude` git repo with a one-line message (use `git -c commit.gpgsign=false commit` if the 1Password agent is unreachable). Never `git push` from there yourself — pushing that repo is Omar's action.
 
 ## Completion criterion
 
