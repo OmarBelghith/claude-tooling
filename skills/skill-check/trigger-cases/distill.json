@@ -1,0 +1,11 @@
+{
+  "skill": "distill",
+  "cases": [
+    {"prompt": "distill", "expect": "trigger"},
+    {"prompt": "we're done here, capture what we learned before I clear this session", "expect": "trigger"},
+    {"prompt": "about to /clear, save anything worth keeping", "expect": "trigger"},
+    {"prompt": "save this doc to the vault", "expect": "no_trigger"},
+    {"prompt": "write a handoff for the next session working on the frontend", "expect": "no_trigger", "better": "handoff"},
+    {"prompt": "check my skills for collisions", "expect": "no_trigger", "better": "skill-check"}
+  ]
+}

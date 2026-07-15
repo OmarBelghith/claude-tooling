@@ -1,0 +1,12 @@
+{
+  "skill": "cognna-celery",
+  "cases": [
+    {"prompt": "add a background job that syncs inventory assets from the connector every hour", "expect": "trigger"},
+    {"prompt": "my beat task is running on the default queue instead of response_interval_job, why?", "expect": "trigger"},
+    {"prompt": "write a retryable celery task that exports case data to BigQuery", "expect": "trigger"},
+    {"prompt": "the worker re-ran my task twice and we double-wrote rows, how do I make it idempotent", "expect": "trigger"},
+    {"prompt": "write unit tests for the functions in cases/tasks.py", "expect": "no_trigger", "better": "cognna-django-testing"},
+    {"prompt": "the cases list endpoint is slow, add an index", "expect": "no_trigger", "better": "cognna-postgres"},
+    {"prompt": "create a new v2 endpoint for the sensors app", "expect": "no_trigger", "better": "cognna-django-patterns"}
+  ]
+}

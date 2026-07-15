@@ -1,0 +1,12 @@
+{
+  "skill": "cognna-postgres",
+  "cases": [
+    {"prompt": "this migration adds NOT NULL to an existing column, will the deploy break?", "expect": "trigger"},
+    {"prompt": "the detections dashboard query does a seq scan, what index should I add", "expect": "trigger"},
+    {"prompt": "should this new high-volume detection data go in postgres or bigquery?", "expect": "trigger"},
+    {"prompt": "our soft-deleted rows are bloating the case index, how do we fix that", "expect": "trigger"},
+    {"prompt": "cache the dashboard stats so we stop hammering the database", "expect": "no_trigger", "better": "cognna-redis"},
+    {"prompt": "the export task keeps timing out, tune its celery limits", "expect": "no_trigger", "better": "cognna-celery"},
+    {"prompt": "design the serializer fields for the new detections endpoint", "expect": "no_trigger", "better": "cognna-django-patterns"}
+  ]
+}

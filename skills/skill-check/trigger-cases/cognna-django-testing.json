@@ -1,0 +1,12 @@
+{
+  "skill": "cognna-django-testing",
+  "cases": [
+    {"prompt": "write tests for the new CaseWatcherService including the permission boundary", "expect": "trigger"},
+    {"prompt": "add factories for the vulnerability_management models", "expect": "trigger"},
+    {"prompt": "pytest is failing with AppRegistryNotReady in CI, coverage gate is red", "expect": "trigger"},
+    {"prompt": "mock BigQuery in the selector tests, the socket blocker is failing them", "expect": "trigger"},
+    {"prompt": "make this task idempotent so retries don't double-write", "expect": "no_trigger", "better": "cognna-celery"},
+    {"prompt": "review the diff for N+1 queries and missing atomic blocks", "expect": "no_trigger", "better": "cognna-django-patterns"},
+    {"prompt": "audit this endpoint for IDOR before release", "expect": "no_trigger", "better": "cognna-django-security"}
+  ]
+}

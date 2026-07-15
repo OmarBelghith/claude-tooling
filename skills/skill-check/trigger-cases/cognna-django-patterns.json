@@ -1,0 +1,12 @@
+{
+  "skill": "cognna-django-patterns",
+  "cases": [
+    {"prompt": "create a new v2 CRUD endpoint for the marketplace app with list filtering", "expect": "trigger"},
+    {"prompt": "where should the business logic for closing a case live, the view or somewhere else?", "expect": "trigger"},
+    {"prompt": "add a new model for tracking sensor heartbeats in the backend", "expect": "trigger"},
+    {"prompt": "refactor this viewset, the serializer is doing too much", "expect": "trigger"},
+    {"prompt": "review this PR for cross-tenant data leaks", "expect": "no_trigger", "better": "cognna-django-security"},
+    {"prompt": "this migration drops a column, is it safe to deploy?", "expect": "no_trigger", "better": "cognna-postgres"},
+    {"prompt": "add factory_boy factories for the new organization model", "expect": "no_trigger", "better": "cognna-django-testing"}
+  ]
+}

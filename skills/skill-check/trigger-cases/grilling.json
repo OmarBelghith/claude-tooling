@@ -1,0 +1,11 @@
+{
+  "skill": "grilling",
+  "cases": [
+    {"prompt": "grill me on this migration plan before I commit to it", "expect": "trigger"},
+    {"prompt": "I want to stress-test my thinking on splitting the connectors module", "expect": "trigger"},
+    {"prompt": "interview me about this design until we're sure it holds up", "expect": "trigger"},
+    {"prompt": "review this diff for bugs", "expect": "no_trigger", "better": "code-review"},
+    {"prompt": "debug why the export endpoint 500s", "expect": "no_trigger", "better": "diagnosing-bugs"},
+    {"prompt": "what do we know about the BENIGN cascade project", "expect": "no_trigger"}
+  ]
+}

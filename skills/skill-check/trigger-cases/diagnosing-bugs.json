@@ -1,0 +1,12 @@
+{
+  "skill": "diagnosing-bugs",
+  "cases": [
+    {"prompt": "the case export sometimes produces duplicate rows, diagnose it", "expect": "trigger"},
+    {"prompt": "this endpoint got 3x slower since last week and I can't see why", "expect": "trigger"},
+    {"prompt": "debug this: the notification task throws intermittently in staging", "expect": "trigger"},
+    {"prompt": "there's a flaky failure only in CI, help me hunt it down", "expect": "trigger"},
+    {"prompt": "write tests for the new selector", "expect": "no_trigger", "better": "cognna-django-testing"},
+    {"prompt": "add an index so the detections list stops seq scanning", "expect": "no_trigger", "better": "cognna-postgres"},
+    {"prompt": "grill me about my plan to rewrite the retry logic", "expect": "no_trigger", "better": "grilling"}
+  ]
+}

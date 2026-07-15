@@ -1,0 +1,13 @@
+# Allowlist strategy: ignore everything in ~/.claude, track only the authored tooling.
+# Session transcripts, settings, plugins, history, todos, memory etc. must NEVER be pushed.
+/*
+!/.gitignore
+!/README.md
+!/skills/
+!/agents/
+!/commands/
+!/rules/
+
+# Inside tracked dirs: no caches or nested repos
+**/__pycache__/
+**/.DS_Store

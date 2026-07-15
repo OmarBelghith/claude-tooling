@@ -1,0 +1,12 @@
+{
+  "skill": "cognna-django-security",
+  "cases": [
+    {"prompt": "security review this new export endpoint before I push", "expect": "trigger"},
+    {"prompt": "can a client admin from one org read another org's cases through this selector?", "expect": "trigger"},
+    {"prompt": "we're adding file upload for evidence attachments, what validation do we need", "expect": "trigger"},
+    {"prompt": "is it safe to interpolate this org id into the BigQuery SQL string?", "expect": "trigger"},
+    {"prompt": "set up throttling scopes... actually just explain how DRF pagination works here", "expect": "no_trigger", "better": "cognna-django-patterns"},
+    {"prompt": "write a test that unauthorized users get 403", "expect": "no_trigger", "better": "cognna-django-testing"},
+    {"prompt": "harden the redis lock so two workers can't run the sync at once", "expect": "no_trigger", "better": "cognna-redis"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "skill": "cognna-pr",
+  "cases": [
+    {"prompt": "CIG-19204 is ready, create the branches and raise both PRs", "expect": "trigger"},
+    {"prompt": "cherry-pick my fix to staging, last time it conflicted", "expect": "trigger"},
+    {"prompt": "the tests show skipped on the master PR, is CI actually green?", "expect": "trigger"},
+    {"prompt": "copilot left 3 inline comments on the PR, fix and resolve them", "expect": "trigger"},
+    {"prompt": "review this PR's diff for bugs before I merge", "expect": "no_trigger", "better": "code-review"},
+    {"prompt": "the coverage gate is failing, help me get tests over 52%", "expect": "no_trigger", "better": "cognna-django-testing"},
+    {"prompt": "diagnose why this endpoint 500s on staging only", "expect": "no_trigger", "better": "diagnosing-bugs"}
+  ]
+}

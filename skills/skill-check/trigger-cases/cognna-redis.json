@@ -1,0 +1,12 @@
+{
+  "skill": "cognna-redis",
+  "cases": [
+    {"prompt": "cache the org dashboard stats for 15 minutes and invalidate on case update", "expect": "trigger"},
+    {"prompt": "two beat replicas are running the same inventory sync, add a distributed lock", "expect": "trigger"},
+    {"prompt": "what's our TTL and key naming convention for cached connector status?", "expect": "trigger"},
+    {"prompt": "prevent a cache stampede on the expensive summary computation", "expect": "trigger"},
+    {"prompt": "the celery broker connection keeps dropping, fix the task retry settings", "expect": "no_trigger", "better": "cognna-celery"},
+    {"prompt": "speed up this queryset with select_related", "expect": "no_trigger", "better": "cognna-django-patterns"},
+    {"prompt": "is caching permission decisions per user a security problem?", "expect": "no_trigger", "better": "cognna-django-security"}
+  ]
+}
