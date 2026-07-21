@@ -38,9 +38,18 @@ Staging diverges from master over time, so conflicts are normal:
 
 `gh pr checks <PR> --watch=false` for the one-shot view. Two separate runs exist per commit: `Code Integrity` (Ruff, test groups, coverage) and `PR #XXXX` (CodeQL only).
 
-- **Master PRs: test matrix may display as "skipped"** (`Tests (group ${{ matrix.test-group }})` unexpanded). Display artifact, not a failure. The real signal is the **Coverage Report** check — coverage needs test output, so green coverage = tests ran. Confirm via `gh run list --repo cognna/backend --commit <sha>` then `gh run view <runId> --json jobs --jq '.jobs[] | {name, conclusion}'`.
+- **Backend tests run ONLY on staging-targeted PRs** (`if: github.base_ref == 'staging'` on the test job, verified 2026-07-21). On master/release PRs the matrix is genuinely skipped and the **Coverage Report check no-ops to green** without running anything — green coverage does NOT mean tests ran there. Run the affected app suites locally before pushing master/release PRs; CI will not catch test regressions on them.
 - **Staging PRs** show `Tests (group 1)`–`(group 4)` explicitly; all four must pass.
+- **Code Integrity gates on step OUTCOMES** (needs-outputs), so a green-looking job list can still fail the gate — the authoritative detail is the bot's "Code Integrity Report" PR comment (e.g. a single ruff B904 error surfaces only there). CI ruff = repo default rules (includes B904, excludes E501) + `ruff format --check`.
 - **`Running Copilot Code Review` with conclusion `failure`** means Copilot found issues or errored — not a CI failure. Go check its inline comments.
+
+## Release-time flow (how tickets actually reach master)
+
+At release cut, feature PRs are **retargeted from `master` to the release branch** — backend `release/YYYYMMDD/x_y_z`, frontend `prod-release/x.y.z`. Features merge into the release branch; a single release PR (💫 title) then merges release → master.
+
+- To sync a feature PR with the release: **merge the release branch into the feature branch** (release branches contain master, so this also resolves master conflicts in one merge). Never push feature content directly onto a release branch — merge its PR instead.
+- Backend production migrations must **mirror the staging migration folder file-for-file** (same operations, renumbered, dependencies remapped) — Omar's explicit convention. Enum `choices()` order must match what migrations recorded, or `makemigrations --check` pends a phantom AlterField.
+- The permission classifier blocks pushes to `release/*` / `prod-release/*`: prepare and verify the commit in a scratch worktree, then hand Omar one `!`-prefixed push command (force-pushes pinned with `--force-with-lease=refs/heads/<branch>:<old-sha>`).
 
 ## Copilot review threads
 
