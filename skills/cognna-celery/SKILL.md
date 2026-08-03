@@ -56,6 +56,8 @@ task.apply_async(args=[obj.pk], queue="response_result")  # explicit queue
 
 Never call `.apply()` (synchronous) in request paths; never do slow external I/O (BQ, ES, connectors, SendGrid, LLM calls) inline in a view — that's what tasks are for.
 
+**Dispatching a task looked up by name/action (e.g. a generic retry endpoint choosing provision/update/revoke) — resolve the task by its imported name at call time in the *calling* module, not via a dict built in `tasks.py` that captures the task object once at import.** A dict like `{"provision": provision_task, ...}` built in `tasks.py` and imported elsewhere pins the original object; `@patch("mymodule.provision_task")` in a test only rebinds the name in `mymodule`'s namespace and never touches the dict, so the mock silently doesn't take effect and the real Celery task fires. An `if/elif` (or a dict built *inside* the calling function) referencing the module's own imported names resolves at call time and is what actually gets patched — this matches how `create()`/`partial_update()`/`destroy()`-style dispatch already works in this codebase; don't reach for a shared lookup table across modules.
+
 ## Testing
 
 - `test_settings.py` gives you an eager-safe environment; unit-test the task function directly with `@patch` on external services, factories for data.
