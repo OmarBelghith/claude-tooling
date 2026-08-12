@@ -1,0 +1,14 @@
+{
+  "skill": "cognna-cpb-grill",
+  "cases": [
+    {"prompt": "we have the following cpb from product, can you tell me which squad it falls under and why: https://cognna.atlassian.net/jira/polaris/projects/CPB/ideas/view/...?selectedIssue=CPB-169", "expect": "trigger"},
+    {"prompt": "here's CPB-178 pasted below, is this related to my squad or not", "expect": "trigger"},
+    {"prompt": "we need to grill product about this CPB, mention the dependency and provide an effort estimate", "expect": "trigger"},
+    {"prompt": "does this product idea belong to Auth & Platform Core?", "expect": "trigger"},
+    {"prompt": "review this PR's diff for bugs before I merge", "expect": "no_trigger", "better": "code-review"},
+    {"prompt": "estimate this CIG sprint ticket for planning based on similar past tickets", "expect": "no_trigger"},
+    {"prompt": "create a DVO ticket asking devops to run this BigQuery update", "expect": "no_trigger"},
+    {"prompt": "what's on my plate today across Jira and email", "expect": "no_trigger", "better": "daily"},
+    {"prompt": "cherry-pick my fix to staging, last time it conflicted", "expect": "no_trigger", "better": "cognna-pr"}
+  ]
+}
