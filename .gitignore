@@ -7,6 +7,15 @@
 !/agents/
 !/commands/
 !/rules/
+!/hooks/
+!/scripts/
+!/vendor/
+
+# hooks/: track authored hooks only. lean-ctx regenerates its own on every
+# `lean-ctx init` -- machine-generated, and committing them would fight the tool.
+/hooks/lean-ctx-*
+
+# state/ stays ignored by the /* rule above: per-session markers, not tooling.
 
 # Inside tracked dirs: no caches or nested repos
 **/__pycache__/

@@ -1,0 +1,107 @@
+{
+  "version": 2,
+  "description": "Prompt->skill routing rules for skill-dispatch.sh. Schema adapted from diet103/claude-code-infrastructure-showcase (MIT).",
+  "notes": [
+    "intentPatterns are the primary matcher: they require a VERB near the OBJECT,",
+    "so pasted documentation containing a bare noun ('Pull requests 4') does not fire.",
+    "keywords are for unambiguous multi-word phrases only - never bare nouns like 'PR' or 'index'.",
+    "enforcement is 'suggest' for everything: lean-ctx and harness already own blocking,",
+    "and a third blocker would make a blocked edit undebuggable."
+  ],
+  "settings": {
+    "conservativeness": "strict",
+    "contextRotTokens": 350000,
+    "cacheBreakMinutes": 5
+  },
+  "skills": {
+    "otel-collector-config": {
+      "enforcement": "suggest",
+      "hint": "Use the otel-collector-config skill - Collector config work (Bindplane runs BDOT, an otelcol distribution).",
+      "keywords": [
+        "bindplane",
+        "otelcol",
+        "otel collector",
+        "memory_limiter",
+        "prometheusremotewrite",
+        "tail_sampling",
+        "bdot"
+      ],
+      "intentPatterns": [
+        "\\b(write|writing|fix|fixing|debug|review|add|adding|configure|configuring)\\b.*?\\b(collector|receiver|exporter|processor|pipeline)s?\\b",
+        "\\b(receiver|exporter|processor)s?\\b.*?\\b(not working|no data|rejected|failing)\\b"
+      ]
+    },
+    "terraform-skill": {
+      "enforcement": "suggest",
+      "hint": "Use the terraform-skill skill for Terraform/OpenTofu work.",
+      "keywords": [
+        "terraform",
+        "opentofu",
+        "terragrunt",
+        "tfstate",
+        "tfvars"
+      ],
+      "intentPatterns": [
+        "\\b(write|apply|plan|refactor|review|fix)\\b.*?\\b\\.tf\\b"
+      ]
+    },
+    "harness-plan": {
+      "enforcement": "suggest",
+      "hint": "Ticket work: run harness-plan first (spec.md + acceptance criteria), then harness-work one approved slice. Do NOT use harness-release - Cognna ships dual master+staging PRs (cognna-pr).",
+      "keywords": [],
+      "intentPatterns": [
+        "\\b(start|starting|pick up|picking up|work on|working on|take|taking|begin)\\b.*?\\b(CIG|CPB)-[0-9]+\\b",
+        "\\b(CIG|CPB)-[0-9]+\\b.*?\\b(implement|plan|scope|estimate|break down)\\b",
+        "\\b(start|begin)\\b.*?\\b(on |the )?ticket\\b"
+      ]
+    },
+    "cognna-pr": {
+      "enforcement": "suggest",
+      "hint": "Use the cognna-pr skill for the dual master+staging PR procedure. cognna-pr overrides harness-release.",
+      "keywords": [
+        "cherry-pick",
+        "cherry pick",
+        "copilot review",
+        "staging branch"
+      ],
+      "intentPatterns": [
+        "\\b(open|create|raise|push|ship|merge|review|update)\\b.*?\\b(pull request|PRs?)\\b",
+        "\\b(PRs?|pull request)\\b.*?\\b(ci|checks?|failing|conflict|staging|master)\\b"
+      ]
+    },
+    "skill-builder": {
+      "enforcement": "suggest",
+      "hint": "Use the skill-builder skill (Skill Seekers MCP). Run it from a scratch dir - its enhance step spawns claude --dangerously-skip-permissions.",
+      "keywords": [],
+      "intentPatterns": [
+        "\\b(turn|convert|make|build|generate)\\b.*?\\b(docs?|documentation)\\b.*?\\bskill\\b",
+        "\\bscrape\\b.*?\\b(docs?|documentation)\\b"
+      ]
+    },
+    "cognna-celery": {
+      "enforcement": "suggest",
+      "hint": "Use the cognna-celery skill for Celery task conventions.",
+      "keywords": [
+        "@shared_task",
+        "celery beat",
+        "beat schedule"
+      ],
+      "intentPatterns": [
+        "\\b(write|add|fix|debug|review|test)\\b.*?\\b(celery|background task|async task|worker)\\b"
+      ]
+    },
+    "cognna-postgres": {
+      "enforcement": "suggest",
+      "hint": "Use the cognna-postgres skill (migration safety, indexing) and cognna-django-patterns for ORM conventions.",
+      "keywords": [
+        "makemigrations",
+        "N+1 quer"
+      ],
+      "intentPatterns": [
+        "\\b(write|add|create|review|fix|squash|revert)\\b.*?\\bmigrations?\\b",
+        "\\b(slow|optimi[sz]e|speed up|profile)\\b.*?\\b(quer(y|ies)|queryset)\\b",
+        "\\b(add|missing|need)\\b.*?\\bindex(es)?\\b"
+      ]
+    }
+  }
+}
