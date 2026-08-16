@@ -24,6 +24,34 @@ git cherry-pick <sha(s) from the master branch>
 
 If master-branch files are dirty when switching: `git stash` → checkout staging branch → `git stash pop`.
 
+**Merge timing — the staging PR merges first, the master PR waits.** Staging merges as soon as it's green so QA can test on the staging environment. The master PR stays open until the feature is actually ready to release; **merging it is the deploy**. So a feature whose code exists only on `staging` with an open, green master PR is the workflow working correctly — never report that as drift, a divergence problem, or unmerged work. Check for an open master PR before concluding anything about parity (`gh pr list --state open --search "CIG-XXXX in:title"`).
+
+The cost of that wait is drift: a long-lived master PR falls behind (e.g. CIG-19162's #4981 sat 92 commits behind after a week). Migration numbering is the usual casualty — expect to renumber before merging.
+
+## Migration collisions on a long-lived master PR
+
+`Code Integrity` goes red with `INTEGRITY_MIGRATIONS: failure` and `Conflicting migrations detected; multiple leaf nodes`. Master gained a migration with the same number as yours. Twice on #4981 alone (`47b0e1270`, `ea5ea8f2b`), so treat it as routine.
+
+**Verify against the PR's merge commit, not your branch** — the collision exists only in the merged graph, so a clean branch proves nothing:
+
+```bash
+git fetch origin refs/pull/<PR>/merge
+git worktree add <scratch>/merge FETCH_HEAD --detach   # copy .env in
+```
+
+`manage.py makemigrations --check` is the wrong tool here: it hits `check_consistent_history` against your local dev DB and dies before saying anything useful. Use the loader directly — no DB needed:
+
+```python
+loader = MigrationLoader(None, ignore_no_migrations=True)   # None = no connection
+loader.detect_conflicts()                                    # what CI's migrate reports
+sorted(n for a, n in loader.graph.leaf_nodes() if a == "<app>")
+MigrationAutodetector(loader.project_state(), ProjectState.from_apps(apps)).changes(...)
+```
+
+Want conflicts empty, one leaf per app, **and zero pending changes**. That last check is the one people miss: when the colliding migrations are all `AlterField` on the same field (the `activity_log` choices lists are), the last migration in the chain wins outright — so a renumbered migration must also absorb whatever master's version added, or it silently drops those entries from field state and the next `makemigrations` generates a corrective migration. Renumber, re-parent onto master's migration, fold in its additions at the enum's own ordering, then re-run until pending is 0.
+
+The staging module numbers separately and is usually unaffected.
+
 ## Cherry-pick and stash conflicts (expected, every ticket — budget for them)
 
 Staging diverges from master over time, so conflicts are normal:
