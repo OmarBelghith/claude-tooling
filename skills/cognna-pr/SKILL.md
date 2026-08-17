@@ -56,7 +56,8 @@ The staging module numbers separately and is usually unaffected.
 
 Staging diverges from master over time, so conflicts are normal:
 
-1. On conflict, open the file; accept the **incoming** (cherry-picked/stashed) content, discard the stale staging-side code.
+1. On conflict, open the file. The usual resolution is to accept the **incoming** (cherry-picked/stashed) content and discard the stale staging-side code — but **verify that the other side is actually stale before discarding it.** When rebasing a long-lived branch, both sides are often *new*: on #5024 (2026-08-17) staging had just added `_failure_detail()` and the branch had added `classify_failure()` at the same spot. They were orthogonal (`detail=` vs `category=`), both live, both with their own tests. Taking "incoming" would have deleted a function staging shipped that day and silently reverted a call site to `detail=str(exc)`. Check usage on both sides (`git grep <symbol> origin/staging`, `git grep <symbol> <commit>`) before choosing; often the answer is **keep both**.
+1b. **Then audit the hunks git auto-merged.** A rebase that reports one conflict may have silently mis-merged the non-conflicting call sites of the same change. On #5024 two of three sites came out right and the third needed manual merging — grep every call site of the touched symbols before continuing.
 2. `git add <file> && git cherry-pick --continue`.
 3. Review each conflict individually — never `--strategy-option=theirs` blindly; verify the resolved file before continuing.
 
@@ -67,7 +68,7 @@ Staging diverges from master over time, so conflicts are normal:
 `gh pr checks <PR> --watch=false` for the one-shot view. Two separate runs exist per commit: `Code Integrity` (Ruff, test groups, coverage) and `PR #XXXX` (CodeQL only).
 
 - **Backend tests run ONLY on staging-targeted PRs** (`if: github.base_ref == 'staging'` on the test job, verified 2026-07-21). On master/release PRs the matrix is genuinely skipped and the **Coverage Report check no-ops to green** without running anything — green coverage does NOT mean tests ran there. Run the affected app suites locally before pushing master/release PRs; CI will not catch test regressions on them.
-- **Staging PRs** show `Tests (group 1)`–`(group 4)` explicitly; all four must pass.
+- **Staging PRs** show `Tests (group N)` explicitly and all must pass. The matrix was 4 groups; observed as **3** on 2026-08-17 (#5024). Read the count off the run rather than assuming a number.
 - **Code Integrity gates on step OUTCOMES** (needs-outputs), so a green-looking job list can still fail the gate — the authoritative detail is the bot's "Code Integrity Report" PR comment (e.g. a single ruff B904 error surfaces only there). CI ruff = repo default rules (includes B904, excludes E501) + `ruff format --check`.
 - **`Running Copilot Code Review` with conclusion `failure`** means Copilot found issues or errored — not a CI failure. Go check its inline comments.
 
@@ -109,6 +110,8 @@ done
 ```
 
 Address every comment in code first, then resolve every thread — unresolved threads block approval and linger for reviewers after the fix.
+
+**A resolved thread does not mean the code was changed.** On 2026-08-17 all six threads across #5024/#4981 were resolved, yet two were never fixed: `svg` was still in the icon `FileExtensionValidator`, and the flagged copy was verbatim. When auditing a PR you did not write, **check the code for each comment rather than trusting `isResolved`** — resolving is a one-click action and gets used to clear the queue. Two of the six were also worse than Copilot described, so read the surrounding lines, not just the flagged one.
 
 ## Completion criterion
 
